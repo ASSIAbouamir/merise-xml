@@ -1,0 +1,878 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema 
+   elementFormDefault="qualified"
+   xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+
+                          <xs:attributeGroup name="IDENTIFIANT">
+                            <xs:attribute name="IDENTIFIANT" type="xs:int" use="required"/>
+                          </xs:attributeGroup>
+
+                           <xs:element name="NOM" type="xs:string"/>
+                           <xs:element name="PRENOM" type="xs:string"/>
+                          <xs:element name="EMAIL">
+<!--    <xs:complexType>
+        <xs:simpleContent>
+            <xs:extension base="xs:string">
+                <xs:attribute name="type" use="required">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="ACAD"/>
+                            <xs:enumeration value="PESO"/>
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:attribute>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>-->
+    
+        <xs:simpleType>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[^@]+@[^\.]+\..+"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:element>
+
+
+
+                           
+                           <xs:element name="MDP">
+                              <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                      <xs:minLength value="5"/>
+                                      <xs:maxLength value="8"/>
+                                    </xs:restriction>
+                                  </xs:simpleType>
+                           </xs:element>
+   
+   <xs:element name="Base_de_donnees">
+      <xs:complexType>
+         <xs:sequence>
+            <xs:element name="CONDIDATURE" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+               <xs:sequence>
+                  <xs:element name="STATUS" type="xs:boolean"/>
+                  <xs:element name="DEADLINE" type="xs:dateTime"/>
+                  <xs:element name="MOYENNE" type="xs:decimal"/>
+              </xs:sequence>
+                  <xs:attribute name="CODE_COND" type="xs:int" use="required"/>
+                  <xs:attribute name="ID_ANN_UNI" type="xs:int" use="required"/>
+                  <xs:attribute name="IDENTIFIANT" type="xs:int" use="required"/>
+               </xs:complexType>
+            </xs:element>
+
+            <xs:element name="ANN_UNIV" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:sequence>
+                     <xs:element name="ANNEE" type="xs:date"/>
+                  </xs:sequence>
+                  <xs:attribute name="ID_ANN_UN" type="xs:int" use="required"/>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="PARAMETRAGE" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                 <xs:sequence>
+                  <xs:element name="POURCENTAGE" type="xs:decimal"/>
+                  <xs:element name="COEFF" type="xs:decimal"/>
+                </xs:sequence>
+              <xs:attribute name="ID_PARAM" type="xs:int" use="required"/>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="SERIE_BAC" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:sequence>
+                      <xs:element name="INTITULE">
+                          <xs:complexType>
+                          <xs:simpleContent>
+                           <xs:extension base="xs:string">
+                                 <xs:attribute name="type" use="required">
+                                 <xs:simpleType>
+                                         <xs:restriction base="xs:string">
+                                            <xs:enumeration value="science ex"/>
+                                            <xs:enumeration value="science math"/>
+                                           <xs:enumeration value="science eco"/>
+                                            <xs:enumeration value="sc. pc"/>
+                                           <xs:enumeration value="sc. svt"/>
+                                           <xs:enumeration value="sc. compta"/>
+                                           <xs:enumeration value="sc. gestion"/>
+                                         </xs:restriction>
+                                 </xs:simpleType>
+                                 </xs:attribute>
+                                 </xs:extension>
+                           </xs:simpleContent>
+                          </xs:complexType>
+                      </xs:element>
+                  </xs:sequence>
+                <xs:attribute name="ID_SERIE" type="xs:int" use="required"/>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="TYPEDIPL" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:sequence>
+                     <xs:element name="OPTION" minOccurs="0" maxOccurs="unbounded">
+                        <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="LIBELLEOPTION"/>
+                        </xs:sequence>
+                           <xs:attribute name="ID_OPTION" type="xs:int" use="required"/>
+                           <xs:attribute name="ID_TYPEDP" type="xs:int" use="required"/>
+                        </xs:complexType>
+                     </xs:element>
+                     <xs:element name="LIBELLE">
+                           <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                   <xs:enumeration value="DUT"/>
+                                   <xs:enumeration value="DEUG"/>
+                                   <xs:enumeration value="BTS"/>
+                                   <xs:enumeration value="DTS"/>
+                              </xs:restriction>
+                           </xs:simpleType>
+                     </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="ID_TYPEDP" type="xs:int" use="required"/>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="REGION" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:sequence>
+                     <xs:element name="PROVINCE" minOccurs="1" maxOccurs="unbounded">
+                        <xs:complexType>
+                           <xs:all>
+                                <xs:element name="VILLE" type="xs:string"/>
+                           </xs:all>
+                           <xs:attribute name="ID_PROVINCE" type="xs:int" use="required">
+                           </xs:attribute>
+                           <xs:attribute name="ID_REGION" type="xs:int" use="required">
+                           </xs:attribute>
+                        </xs:complexType>
+                     </xs:element>
+                  </xs:sequence> 
+                   <xs:attribute name="REGION" type="xs:string" use="required"/>
+                  <xs:attribute name="ID_REGION" type="xs:int" use="required"/>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="ETABLISEMENT" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:sequence>
+                  <xs:element name="TYPE" type="xs:boolean"/>
+                  <xs:element name="NOMETAB" type="xs:string"/>
+                  </xs:sequence>
+                <xs:attribute name="IDETAB" type="xs:int" use="required"/>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="PERIODE" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:sequence>
+                     <xs:element name="PHASE">
+                        <xs:complexType>
+                           <xs:attribute name="ID_PHASE" type="xs:int" use="required"/>
+                           <xs:attribute name="ID_PERIODE" type="xs:int" use="required"/>
+                           <xs:attribute name="INTITULEPH" type="xs:string" use="required"/>
+                        </xs:complexType>
+                     </xs:element>
+                  <xs:element name="DATE_DEBUT" type="xs:date"/>
+                  <xs:element name="DATE_FIN" type="xs:date"/>
+                  </xs:sequence>
+                  <xs:attribute name="ID_PERIODE" type="xs:int" use="required"/>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="ROLE" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:attribute name="IDROLE" type="xs:int" use="required"/>
+                  <xs:attribute name="ROLE" type="xs:string" use="required"/>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="AUTHORISATION" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:attribute name="IDR" type="xs:int" use="required"/>
+                  <xs:attribute name="IDP" type="xs:int" use="required"/>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="PERMISSIONS" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:attribute name="ID_PERM" type="xs:int" use="required"/>
+                  <xs:attribute name="DROIT" type="xs:string" use="required"/>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="STAGE" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+               <xs:sequence>
+                  <xs:element name="SERVICE" type="xs:string"/>
+                  <xs:element name="DESCRIPTION" type="xs:string"/>
+              </xs:sequence>
+                  <xs:attribute name="ID_STAGE" type="xs:int" use="required"/>
+                  <xs:attribute name="TYPES" type="xs:string"/>
+               </xs:complexType>
+            </xs:element>
+            
+             <xs:element name="USER" minOccurs="0" maxOccurs="unbounded">
+                        <xs:complexType>
+                           <xs:sequence>
+                               <xs:element ref="NOM"/>
+                               <xs:element ref="PRENOM"/>
+                               <xs:element ref="EMAIL"/>
+                               <xs:element ref="MDP"/>
+                           </xs:sequence>
+                           <xs:attributeGroup ref="IDENTIFIANT"/>
+                           <xs:attribute name="group" type="xs:int" use="required"/>
+                        </xs:complexType>
+             </xs:element>
+             
+                     <xs:element name="CANDIDAT" minOccurs="0" maxOccurs="unbounded">
+                        <xs:complexType>
+                           <xs:sequence>
+                           <xs:element ref="NOM"/>
+                           <xs:element ref="PRENOM"/>
+                           <xs:element ref="EMAIL"/>
+                           <xs:element ref="MDP"/>
+                           <xs:element name="DATE_NAIS" type="xs:date" minOccurs="0"/>
+                           <xs:element name="ADRESSE" type="xs:string" minOccurs="0"/>
+                           <xs:element name="NUM_TELE" type="xs:string" minOccurs="0"/>
+                            <xs:element name="DOSSIER" minOccurs="0">
+                                 <xs:complexType>
+                                    <xs:sequence>
+                                       <xs:element name="DOCUMENT">
+                                          <xs:complexType>
+                                          <xs:sequence>
+                                                <xs:element name="LIEN" type="xs:string"/>
+                                          </xs:sequence>
+                                             <xs:attribute name="IDDOC" type="xs:int" use="required">
+                                             </xs:attribute>
+                                             <xs:attribute name="ID_DOSSIER" type="xs:int" use="required">
+                                             </xs:attribute>
+                                             <xs:attribute name="TYPEDOC" type="xs:string">
+                                             </xs:attribute>
+                                          </xs:complexType>
+                                       </xs:element>
+                                    </xs:sequence>
+                                    <xs:attribute name="ID_DOSSIER" type="xs:int" use="required">
+                                    </xs:attribute>
+                                    <xs:attribute name="IDENTIFIANT" type="xs:int" use="required">
+                                    </xs:attribute>
+                                    <xs:attribute name="TYPEDOSSIER" type="xs:string">
+                                    </xs:attribute>
+                                 </xs:complexType>
+                              </xs:element>
+                           </xs:sequence>
+                           <xs:attributeGroup ref="IDENTIFIANT"/>
+                           <xs:attribute name="IDLANG" type="xs:int">
+                           </xs:attribute>
+                             <xs:attribute name="CIN" type="xs:string" use="required">
+                           </xs:attribute>
+                             <xs:attribute name="CNE" type="xs:string" use="required">
+                           </xs:attribute>
+                           <xs:attribute name="APOGEE" type="xs:int" use="required">
+                           </xs:attribute>
+                        </xs:complexType>
+                     </xs:element>
+             <xs:element name="DEPATEMENT" minOccurs="0" maxOccurs="unbounded">
+                                 <xs:complexType>
+                                    <xs:sequence>
+                                       <xs:element name="LP" minOccurs="1" maxOccurs="unbounded">
+                                          <xs:complexType>
+                                             <xs:attribute name="IDLP" type="xs:int" use="required">
+                                             </xs:attribute>
+                                             <xs:attribute name="IDDEP" type="xs:int" use="required">
+                                             </xs:attribute>
+                                            <xs:attribute name="LIBELLELP" use="required">
+                                              <xs:simpleType>
+                                                  <xs:restriction base="xs:string">
+                                                      <xs:enumeration value="Informatique"/>
+                                                      <xs:enumeration value="contrôle de qualité"/>
+                                                      <xs:enumeration value="management"/>
+                                                      <xs:enumeration value="industriel"/>
+                                                  </xs:restriction>
+                                              </xs:simpleType>
+                                          </xs:attribute>
+                                          </xs:complexType>
+                                       </xs:element>
+                                    </xs:sequence>
+                                    <xs:attribute name="IDDEP" type="xs:int" use="required">
+                                    </xs:attribute>
+                                    <xs:attribute name="IDENTIFIANT" type="xs:int" use="optional">
+                                    </xs:attribute>
+                                    <xs:attribute name="NOMDEP" type="xs:string" use="required">
+                                    </xs:attribute>
+                                 </xs:complexType>
+             </xs:element>
+             
+            <xs:element name="LP_ANN_UNI" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:attribute name="ID_ANN_UN" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="IDLP" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="NBR_ETDS" type="xs:int">
+                  </xs:attribute>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="ACCEPTE" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:attribute name="IDLP" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="ID_OPTION" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="ID_TYPEDP" type="xs:int" use="required">
+                  </xs:attribute>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="DIVISER" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:attribute name="CODE_COND" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="ID_PHASE" type="xs:int" use="required">
+                  </xs:attribute>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="JOUE" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:attribute name="IDENTIFIANT" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="IDROLE" type="xs:int" use="required">
+                  </xs:attribute>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="PREND" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:attribute name="IDROLE" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="IDM" type="xs:int" use="required">
+                  </xs:attribute>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="RESTRAINDRE" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:attribute name="IDM" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="ID_PERM" type="xs:int" use="required">
+                  </xs:attribute>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="PASSER" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:attribute name="IDENTIFIANT" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="ID_STAGE" type="xs:int" use="required">
+                  </xs:attribute>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="LANGUE" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:attribute name="IDLANG" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="codL" type="xs:string">
+                  </xs:attribute>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="TRADUCTION" minOccurs="0">
+               <xs:complexType>
+                  <xs:attribute name="IDLANG" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="IDENTIFIANT" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="ORIGINE" type="xs:string">
+                  </xs:attribute>
+                  <xs:attribute name="TRADUIT" type="xs:string">
+                  </xs:attribute>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="USER_PERM" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:attribute name="ID_PERM" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="IDENTIFIANT" type="xs:int" use="required">
+                  </xs:attribute>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="BAC_2" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:sequence>
+                     <xs:element name="RELEVEANN" minOccurs="0" maxOccurs="unbounded">
+                        <xs:complexType>
+                        <xs:sequence>
+                           <xs:element name="CLASSEMENT" type="xs:int"/>
+                           <xs:element name="NBRETDPROMO" type="xs:int"/>
+                        </xs:sequence>
+                           <xs:attribute name="IDRELEVE" type="xs:int" use="required">
+                           </xs:attribute>
+                           <xs:attribute name="CODE_DIP" type="xs:int" use="required">
+                           </xs:attribute>
+                           <xs:attribute name="ANNEEINSC" type="xs:date">
+                           </xs:attribute>
+                           <xs:attribute name="ANNEEV" type="xs:date">
+                           </xs:attribute>
+                        </xs:complexType>
+                     </xs:element>
+                  <xs:element name="MOYENNE" type="xs:decimal" minOccurs="0"/> <!--AAA-->
+                  </xs:sequence>
+                  <xs:attribute name="CODE_DIP" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="ID_PARAM" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="ID_OPTION" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="ID_PROVINCE" type="xs:int" use="optional"> <!--AAA-->
+                  </xs:attribute>
+                  <xs:attribute name="IDETAB" type="xs:int" use="optional">  <!--AAA-->
+                  </xs:attribute>
+                  <xs:attribute name="IDENTIFIANT" type="xs:int" use="optional"> <!--AAA-->
+                  </xs:attribute>
+                  <xs:attribute name="ANNEE_OBTENTION" type="xs:date">
+                  </xs:attribute>
+                  <xs:attribute name="ID_TYPEDP" type="xs:int" use="required">
+                  </xs:attribute>
+               </xs:complexType>
+            </xs:element>
+            <xs:element name="BAC" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+               <xs:sequence>
+                  <xs:element name="MOYENNE" type="xs:decimal">
+                  </xs:element>
+               </xs:sequence>
+                  <xs:attribute name="CODE_DIP" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="ID_PARAM" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="ID_OPTION" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="ID_PROVINCE" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="IDETAB" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="IDENTIFIANT" type="xs:int" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="ANNEE_OBTENTION" type="xs:date" use="required">
+                  </xs:attribute>
+                  <xs:attribute name="ID_SERIE" type="xs:int" use="required">
+                  </xs:attribute>
+               </xs:complexType>
+            </xs:element>
+         </xs:sequence>
+      </xs:complexType>
+      <xs:key name="CODE_COND">
+         <xs:selector xpath="CONDIDATURE"/>
+         <xs:field xpath="@CODE_COND"/>
+         <xs:field xpath="@ID_ANN_UNI"/>
+      </xs:key>
+
+
+
+
+      <xs:key name="ID_ANN_UN">
+         <xs:selector xpath="ANN_UNIV"/>
+         <xs:field xpath="@ID_ANN_UN"/>
+      </xs:key>
+      <xs:key name="ID_PARAM">
+         <xs:selector xpath="PARAMETRAGE"/>
+         <xs:field xpath="@ID_PARAM"/>
+      </xs:key>
+      <xs:key name="ID_SERIE">
+         <xs:selector xpath="SERIE_BAC"/>
+         <xs:field xpath="@ID_SERIE"/>
+      </xs:key>
+      <xs:key name="ID_TYPEDP">
+         <xs:selector xpath="TYPEDIPL"/>
+         <xs:field xpath="@ID_TYPEDP"/>
+      </xs:key>
+      <xs:key name="ID_OPTION">
+         <xs:selector xpath="TYPEDIPL/OPTION"/>
+         <xs:field xpath="@ID_OPTION"/>
+         <xs:field xpath="@ID_TYPEDP"/>
+      </xs:key>
+      <xs:key name="ID_REGION">
+         <xs:selector xpath="REGION"/>
+         <xs:field xpath="@ID_REGION"/>
+      </xs:key>
+      <xs:key name="ID_PROVINCE">
+         <xs:selector xpath="REGION/PROVINCE"/>
+         <xs:field xpath="@ID_PROVINCE"/>
+      </xs:key>
+      <xs:key name="IDETAB">
+         <xs:selector xpath="ETABLISEMENT"/>
+         <xs:field xpath="@IDETAB"/>
+      </xs:key>
+      <xs:key name="ID_PERIODE">
+         <xs:selector xpath="PERIODE"/>
+         <xs:field xpath="@ID_PERIODE"/>
+      </xs:key>
+      <xs:key name="ID_PHASE">
+         <xs:selector xpath="PERIODE/PHASE"/>
+         <xs:field xpath="@ID_PHASE"/>
+      </xs:key>
+      <xs:key name="IDROLE">
+         <xs:selector xpath="ROLE"/>
+         <xs:field xpath="@IDROLE"/>
+      </xs:key>
+      <xs:key name="IDM">
+         <xs:selector xpath="AUTHORISATION"/>
+         <xs:field xpath="@IDR"/>
+         <xs:field xpath="@IDP"/>
+      </xs:key>
+      <xs:key name="ID_PERM">
+         <xs:selector xpath="PERMISSIONS"/>
+         <xs:field xpath="@ID_PERM"/>
+      </xs:key>
+      <xs:key name="ID_STAGE">
+         <xs:selector xpath="STAGE"/>
+         <xs:field xpath="@ID_STAGE"/>
+      </xs:key>
+
+      <xs:key name="IDENTIFIANT">
+         <xs:selector xpath="CANDIDAT | USER"/>
+         <xs:field xpath="@IDENTIFIANT"/>
+      </xs:key>
+      
+    <xs:key name="UserIdentifiant">
+    <xs:selector xpath="USER"/>
+    <xs:field xpath="@IDENTIFIANT"/>
+</xs:key>
+    <xs:key name="CandidatIdentifiant">
+    <xs:selector xpath="CANDIDAT"/>
+    <xs:field xpath="@IDENTIFIANT"/>
+</xs:key>
+      <xs:keyref name="IDENTI" refer="UserIdentifiant">
+         <xs:selector xpath="DEPATEMENT"/>
+         <xs:field xpath="@IDENTIFIANT"/>
+      </xs:keyref>
+      
+      <xs:keyref name="id" refer="IDROLE">
+         <xs:selector xpath="USER"/>
+         <xs:field xpath="@group"/>
+      </xs:keyref>
+      
+      <xs:key name="ID_DOSSIER">
+         <xs:selector xpath="CANDIDAT/DOSSIER"/>
+         <xs:field xpath="@ID_DOSSIER"/>
+      </xs:key>
+    
+      <xs:key name="IDDOC">
+         <xs:selector xpath="CANDIDAT/DOSSIER/DOCUMENT"/>
+         <xs:field xpath="@IDDOC"/>
+         <xs:field xpath="@ID_DOSSIER"/>
+      </xs:key>
+      
+      <xs:keyref name="jjj" refer="IDROLE">
+         <xs:selector xpath="AUTHORISATION"/>
+         <xs:field xpath="@IDR"/>
+      </xs:keyref>
+      <xs:keyref name="fff" refer="ID_PERM">
+         <xs:selector xpath="AUTHORISATION"/>
+         <xs:field xpath="@IDP"/>
+      </xs:keyref>
+      
+      <xs:keyref name="ID_DOS" refer="ID_DOSSIER">
+         <xs:selector xpath="CANDIDAT/DOSSIER/DOCUMENT"/>
+         <xs:field xpath="@ID_DOSSIER"/>
+      </xs:keyref>
+      <xs:key name="IDDEP">
+         <xs:selector xpath="DEPATEMENT"/>
+         <xs:field xpath="@IDDEP"/>
+      </xs:key>
+      <xs:key name="IDLP">
+         <xs:selector xpath="DEPATEMENT/LP"/>
+         <xs:field xpath="@IDLP"/>
+      </xs:key>
+      <xs:key name="IDENTIFIANT_24">
+         <xs:selector xpath="POSSEDE"/>
+         <xs:field xpath="@CODE_COND"/>
+         <xs:field xpath="@CODE_ET"/>
+      </xs:key>
+      <xs:key name="IDENTIFIANT_25">
+         <xs:selector xpath="LP_ANN_UNI"/>
+         <xs:field xpath="@ID_ANN_UN"/>
+         <xs:field xpath="@IDLP"/>
+      </xs:key>
+      <xs:key name="IDENTIFIANT_26">
+         <xs:selector xpath="ACCEPTE"/>
+         <xs:field xpath="@IDLP"/>
+         <xs:field xpath="@ID_OPTION"/>
+         <xs:field xpath="@ID_TYPEDP"/>
+      </xs:key>
+      <xs:key name="IDENTIFIANT_27">
+         <xs:selector xpath="DIVISER"/>
+         <xs:field xpath="@CODE_COND"/>
+         <xs:field xpath="@ID_PHASE"/>
+      </xs:key>
+      <xs:key name="IDENTIFIANT_28">
+         <xs:selector xpath="JOUE"/>
+         <xs:field xpath="@IDENTIFIANT"/>
+         <xs:field xpath="@IDROLE"/>
+      </xs:key>
+      <xs:key name="IDENTIFIANT_29">
+         <xs:selector xpath="PREND"/>
+         <xs:field xpath="@IDROLE"/>
+         <xs:field xpath="@IDM"/>
+      </xs:key>
+      <xs:key name="IDENTIFIANT_30">
+         <xs:selector xpath="RESTRAINDRE"/>
+         <xs:field xpath="@IDM"/>
+         <xs:field xpath="@ID_PERM"/>
+      </xs:key>
+      <xs:key name="IDENTIFIANT_31">
+         <xs:selector xpath="PASSER"/>
+         <xs:field xpath="@IDENTIFIANT"/>
+         <xs:field xpath="@ID_STAGE"/>
+      </xs:key>
+      <xs:key name="IDENTIFIANT_32">
+         <xs:selector xpath="TRADUCTION"/>
+         <xs:field xpath="@IDLANG"/>
+         <xs:field xpath="@IDENTIFIANT"/>
+      </xs:key>
+      <xs:key name="IDENTIFIANT_33">
+         <xs:selector xpath="USER_PERM"/>
+         <xs:field xpath="@ID_PERM"/>
+         <xs:field xpath="@IDENTIFIANT"/>
+      </xs:key>
+      <xs:key name="CODE_DIPP">
+         <xs:selector xpath="BAC_2"/>
+         <xs:field xpath="@CODE_DIP"/>
+      </xs:key>
+      <xs:key name="IDRELEVE">
+         <xs:selector xpath="BAC_2/RELEVEANN"/>
+         <xs:field xpath="@IDRELEVE"/>
+      </xs:key>
+      <xs:key name="CODE_DIP">
+         <xs:selector xpath="BAC"/>
+         <xs:field xpath="@CODE_DIP"/>
+      </xs:key>
+      
+      <xs:key name="IDLANG">
+         <xs:selector xpath="LANGUE"/>
+         <xs:field xpath="@IDLANG"/>
+      </xs:key>
+     
+          <xs:keyref name="candl" refer="IDLANG">
+         <xs:selector xpath="CANDIDAT"/>
+         <xs:field xpath="@IDLANG"/>
+      </xs:keyref>
+       
+      <xs:keyref name="IDLD" refer="IDDEP">
+         <xs:selector xpath="DEPATEMENT/LP"/>
+         <xs:field xpath="@IDDEP"/>
+      </xs:keyref>
+       
+      <xs:keyref name="ASSOCIER" refer="ID_ANN_UN">
+         <xs:selector xpath="CONDIDATURE"/>
+         <xs:field xpath="@ID_ANN_UNI"/>
+      </xs:keyref>
+      <xs:keyref name="ORIENTER" refer="ID_SERIE">
+         <xs:selector xpath="BAC"/>
+         <xs:field xpath="@ID_SERIE"/>
+      </xs:keyref>
+      <xs:keyref name="OBTENIR_DANS" refer="ID_TYPEDP">
+         <xs:selector xpath="BAC_2"/>
+         <xs:field xpath="@ID_TYPEDP"/>
+      </xs:keyref>
+      <xs:keyref name="INSCRER" refer="IDENTIFIANT">
+         <xs:selector xpath="CONDIDATURE"/>
+         <xs:field xpath="@IDENTIFIANT"/>
+      </xs:keyref>
+
+      <xs:keyref name="LP_ANN_UNI2" refer="ID_ANN_UN">
+         <xs:selector xpath="LP_ANN_UNI"/>
+         <xs:field xpath="@ID_ANN_UN"/>
+      </xs:keyref>
+      <xs:keyref name="LP_ANN_UNI" refer="IDLP">
+         <xs:selector xpath="LP_ANN_UNI"/>
+         <xs:field xpath="@IDLP"/>
+      </xs:keyref>
+      <xs:keyref name="ACCEPTE2" refer="IDLP">
+         <xs:selector xpath="ACCEPTE"/>
+         <xs:field xpath="@IDLP"/>
+      </xs:keyref>
+      <xs:keyref name="ACCEPTE" refer="ID_OPTION">
+         <xs:selector xpath="ACCEPTE"/>
+         <xs:field xpath="@ID_OPTION"/>
+         <xs:field xpath="@ID_TYPEDP"/>
+      </xs:keyref>
+
+      <xs:keyref name="DIVISER" refer="ID_PHASE">
+         <xs:selector xpath="DIVISER"/>
+         <xs:field xpath="@ID_PHASE"/>
+      </xs:keyref>
+            <xs:keyref name="D" refer="ID_PERIODE">
+         <xs:selector xpath="PERIODE/PHASE"/>
+         <xs:field xpath="@ID_PERIODE"/>
+      </xs:keyref>
+      <xs:keyref name="JOUE" refer="IDROLE">
+         <xs:selector xpath="JOUE"/>
+         <xs:field xpath="@IDROLE"/>
+      </xs:keyref>
+      <xs:keyref name="PREND2" refer="IDROLE">
+         <xs:selector xpath="PREND"/>
+         <xs:field xpath="@IDROLE"/>
+      </xs:keyref>
+
+      <xs:keyref name="RESTRAINDRE" refer="ID_PERM">
+         <xs:selector xpath="RESTRAINDRE"/>
+         <xs:field xpath="@ID_PERM"/>
+      </xs:keyref>
+      <xs:keyref name="PASSER2" refer="IDENTIFIANT">
+         <xs:selector xpath="PASSER"/>
+         <xs:field xpath="@IDENTIFIANT"/>
+      </xs:keyref>
+      <xs:keyref name="PASSER" refer="ID_STAGE">
+         <xs:selector xpath="PASSER"/>
+         <xs:field xpath="@ID_STAGE"/>
+      </xs:keyref>
+
+      <xs:keyref name="USER_PERM2" refer="ID_PERM">
+         <xs:selector xpath="USER_PERM"/>
+         <xs:field xpath="@ID_PERM"/>
+      </xs:keyref>
+      <xs:keyref name="JOUE2" refer="IDENTIFIANT">
+         <xs:selector xpath="JOUE"/>
+         <xs:field xpath="@IDENTIFIANT"/>
+      </xs:keyref>
+      <xs:keyref name="TRADUCTION" refer="IDENTIFIANT">
+         <xs:selector xpath="TRADUCTION"/>
+         <xs:field xpath="@IDENTIFIANT"/>
+      </xs:keyref>
+      <xs:keyref name="USER_PERM" refer="IDENTIFIANT">
+         <xs:selector xpath="USER_PERM"/>
+         <xs:field xpath="@IDENTIFIANT"/>
+      </xs:keyref>
+      <xs:keyref name="PRENDRE2" refer="ID_PARAM">
+         <xs:selector xpath="BAC_2"/>
+         <xs:field xpath="@ID_PARAM"/>
+      </xs:keyref>
+      <xs:keyref name="OCCUPE2" refer="IDENTIFIANT">
+         <xs:selector xpath="BAC_2"/>
+         <xs:field xpath="@IDENTIFIANT"/>
+      </xs:keyref>
+      <xs:keyref name="LIER_A2" refer="ID_OPTION">
+         <xs:selector xpath="BAC_2"/>
+         <xs:field xpath="@ID_OPTION"/>
+         <xs:field xpath="@ID_TYPEDP"/>
+      </xs:keyref>
+      <xs:keyref name="OBTENU_DANS2" refer="ID_PROVINCE">
+         <xs:selector xpath="BAC_2"/>
+         <xs:field xpath="@ID_PROVINCE"/>
+      </xs:keyref>
+      <xs:keyref name="ASSOCIER_A2" refer="IDETAB">
+         <xs:selector xpath="BAC_2"/>
+         <xs:field xpath="@IDETAB"/>
+      </xs:keyref>
+      <xs:keyref name="PRENDRE" refer="ID_PARAM">
+         <xs:selector xpath="BAC"/>
+         <xs:field xpath="@ID_PARAM"/>
+      </xs:keyref>
+      <xs:keyref name="OCCUPE" refer="IDENTIFIANT">
+         <xs:selector xpath="BAC"/>
+         <xs:field xpath="@IDENTIFIANT"/>
+      </xs:keyref>
+      <xs:keyref name="LIER_A" refer="ID_OPTION">
+         <xs:selector xpath="BAC"/>
+         <xs:field xpath="@ID_OPTION"/>
+         <xs:field xpath="@ID_TYPEDP"/>
+      </xs:keyref>
+      <xs:keyref name="LIER" refer="ID_TYPEDP">
+         <xs:selector xpath="TYPEDP/OPTION"/>
+         <xs:field xpath="@ID_TYPEDP"/>
+      </xs:keyref>
+      <xs:keyref name="OBTENU_DANS" refer="ID_PROVINCE">
+         <xs:selector xpath="BAC"/>
+         <xs:field xpath="@ID_PROVINCE"/>
+      </xs:keyref>
+      <xs:keyref name="ASSOCIER_A" refer="IDETAB">
+         <xs:selector xpath="BAC"/>
+         <xs:field xpath="@IDETAB"/>
+      </xs:keyref>
+   </xs:element>
+</xs:schema>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="root">
+    <xs:complexType>
+      <xs:sequence>
+         <xs:element name="CONDIDATURE" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:sequence>
+                  <xs:element name="STATUS" type="xs:boolean"/>
+                  <xs:element name="DEADLINE" type="xs:dateTime"/>
+                  <xs:element name="MOYENNE" type="xs:decimal"/>
+                </xs:sequence>
+                <xs:attribute name="CODE_COND" type="xs:int" use="required"/>
+                  <xs:attribute name="ID_ANN_UN" type="xs:int" use="required"/>
+                 <xs:attribute name="IDENTIFIANT" type="xs:int" use="required"/>
+               </xs:complexType>
+        </xs:element>
+        <xs:element name="ANN_UNIV" minOccurs="0" maxOccurs="unbounded">
+               <xs:complexType>
+                  <xs:sequence>
+                  <xs:element name="ANNEE" type="xs:date"/>
+                  </xs:sequence>
+                    <xs:attribute name="ID_ANN_UN" type="xs:int" use="required"/>
+               </xs:complexType>
+          </xs:element>
+          
+          <xs:element name="CANDIDAT" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                  <xs:element name="Nom" type="xs:string"/>
+                  </xs:sequence>
+                    <xs:attribute name="IDENTIFIANT" type="xs:int" use="required"/>
+               </xs:complexType>
+          </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+    
+     <xs:key name="ID_ANN_UN">
+         <xs:selector xpath="ANN_UNIV"/>
+         <xs:field xpath="@ID_ANN_UN"/>
+      </xs:key>
+      
+      <xs:key name="CODE_COND">
+         <xs:selector xpath="CONDIDATURE"/>
+         <xs:field xpath="@CODE_COND"/>
+      </xs:key>
+      
+      <xs:key name="IDENTIFIANT">
+         <xs:selector xpath="CANDIDAT"/>
+         <xs:field xpath="@IDENTIFIANT"/>
+      </xs:key>
+      
+      <xs:keyref name="annUNiv" refer="ID_ANN_UN">
+         <xs:selector xpath="CONDIDATURE"/>
+         <xs:field xpath="@ID_ANN_UN"/>
+      </xs:keyref>
+      
+       <xs:keyref name="idcandidat" refer="IDENTIFIANT">
+         <xs:selector xpath="CONDIDATURE"/>
+         <xs:field xpath="@IDENTIFIANT"/>
+      </xs:keyref>
+         
+  </xs:element>
+</xs:schema>
+-->
