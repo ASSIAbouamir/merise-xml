@@ -7,6 +7,8 @@ $xmlFile = __DIR__ . '/files/pxml.xml';
 
 $xsdFile = __DIR__ . '/files/xsdd.xsd';
 
+$failures = 0;
+
 echo "=== Test unitaire du CRUD Production-Ready ===\n";
 
 function validate($dom, $xsdFile) {
@@ -34,7 +36,8 @@ echo "[*] Validation de départ : ";
 if (validate($dom, $xsdFile)) {
     echo "OK\n";
 } else {
-    die("[-] Erreur : La base de départ est invalide.\n");
+    echo "[-] Erreur : La base de départ est invalide.\n";
+    exit(1);
 }
 
 // 2. Simuler un AJOUT
@@ -82,6 +85,7 @@ if (validate($dom, $xsdFile)) {
     echo "OK (Candidat inséré et validé par schéma XSD)\n";
 } else {
     echo "Échec\n";
+    $failures++;
 }
 
 // 3. Simuler une MODIFICATION
@@ -95,6 +99,7 @@ if (validate($dom, $xsdFile)) {
     echo "OK (Candidat modifié et validé par schéma XSD)\n";
 } else {
     echo "Échec\n";
+    $failures++;
 }
 
 // 4. Simuler une SUPPRESSION
@@ -107,7 +112,9 @@ if (validate($dom, $xsdFile)) {
     echo "OK (Candidat supprimé et validé par schéma XSD)\n";
 } else {
     echo "Échec\n";
+    $failures++;
 }
 
-echo "=== Fin des tests CRUD : 100% SUCCESS ===\n";
+echo $failures === 0 ? "=== Fin des tests CRUD : OK ===\n" : "=== Fin des tests CRUD : $failures échec(s) ===\n";
+exit($failures === 0 ? 0 : 1);
 ?>

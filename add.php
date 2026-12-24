@@ -73,7 +73,8 @@ if (isset($_POST['add'])) {
 
     // 5. Générer un identifiant unique (IDENTIFIANT max + 1)
     $maxId = 0;
-    $candidats = $dom->getElementsByTagName('CANDIDAT');
+    // Les candidats et les utilisateurs partagent la même numérotation dans le schéma XSD.
+    $candidats = $xpath->query('//CANDIDAT | //USER');
     foreach ($candidats as $candidat) {
         $id = intval($candidat->getAttribute('IDENTIFIANT'));
         if ($id > $maxId) {

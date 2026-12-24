@@ -2,20 +2,27 @@ import os
 import sys
 import urllib.request
 import zipfile
+import shutil
 import subprocess
+import threading
 import webbrowser
 
 # Define paths
-PHP_DIR = r"C:\Users\utiliser\.gemini\php"
-PHP_EXE = os.path.join(PHP_DIR, "php.exe")
+DOC_ROOT = os.path.dirname(os.path.abspath(__file__))
+PHP_DIR = os.path.join(DOC_ROOT, ".php")
+# Use the installed PHP when there is one; otherwise a local copy (Windows only).
+PHP_EXE = shutil.which("php") or os.path.join(PHP_DIR, "php.exe")
 PHP_ZIP = os.path.join(PHP_DIR, "php.zip")
 PHP_URL = "https://windows.php.net/downloads/releases/archives/php-8.2.12-nts-Win32-vs16-x64.zip"
-DOC_ROOT = os.path.dirname(os.path.abspath(__file__))
 
 def setup_php():
     if os.path.exists(PHP_EXE):
         print(f"[*] PHP already configured at: {PHP_EXE}")
         return True
+
+    if os.name != "nt":
+        print("[-] PHP not found. Install PHP 8 with the xml extension, then run this script again.")
+        return False
 
     print(f"[*] PHP not found. Setting up in: {PHP_DIR}")
     os.makedirs(PHP_DIR, exist_ok=True)
@@ -55,7 +62,7 @@ def run_server():
     # Open the browser automatically after 1.5 seconds
     try:
         # Launch browser to index page
-        webbrowser.open("http://127.0.0.1:8000/index.php")
+        threading.Timer(1.5, webbrowser.open, ["http://127.0.0.1:8000/index.php"]).start()
     except Exception as e:
         print(f"[-] Failed to open browser automatically: {e}")
 

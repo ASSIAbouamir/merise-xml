@@ -129,23 +129,23 @@
   <PERMISSIONS ID_PERM="3" DROIT="dip_parametrage"/>
   <PERMISSIONS ID_PERM="4" DROIT="inscrire"/>
   <USER IDENTIFIANT="77" group="1">
-    <NOM>Essalih</NOM>
-    <PRENOM>Mohamed</PRENOM>
-    <EMAIL>essalih@gmail.com</EMAIL>
-    <MDP>67896</MDP>
+    <NOM>Responsable</NOM>
+    <PRENOM>Un</PRENOM>
+    <EMAIL>responsable1@example.com</EMAIL>
+    <MDP>demo1</MDP>
   </USER>
   <USER IDENTIFIANT="79" group="2">
-    <NOM>equation</NOM>
-    <PRENOM>differentiellle</PRENOM>
-    <EMAIL>x@gmail.com</EMAIL>
-    <MDP>67897</MDP>
+    <NOM>Responsable</NOM>
+    <PRENOM>Deux</PRENOM>
+    <EMAIL>responsable2@example.com</EMAIL>
+    <MDP>demo2</MDP>
   </USER>
-  <CANDIDAT IDENTIFIANT="78" IDLANG="96" CIN="HH305281" CNE="K149043152" APOGEE="21940">
-    <NOM>BOUAMIR</NOM>
-    <PRENOM>ASSIA</PRENOM>
-    <EMAIL>bouamir.assia@gmail.com</EMAIL>
-    <MDP>12345678</MDP>
-    <DATE_NAIS>2004-02-02</DATE_NAIS>
+  <CANDIDAT IDENTIFIANT="78" IDLANG="96" CIN="XX000001" CNE="X000000001" APOGEE="10001">
+    <NOM>EXEMPLE</NOM>
+    <PRENOM>Salma</PRENOM>
+    <EMAIL>salma@example.com</EMAIL>
+    <MDP>demo2026</MDP>
+    <DATE_NAIS>2001-01-01</DATE_NAIS>
     <ADRESSE>safi</ADRESSE>
     <NUM_TELE/>
     <DOSSIER ID_DOSSIER="67" IDENTIFIANT="70">
@@ -154,12 +154,12 @@
       </DOCUMENT>
     </DOSSIER>
   </CANDIDAT>
-  <CANDIDAT IDENTIFIANT="69" IDLANG="96" CIN="HA305281" CNE="K149043152" APOGEE="21941">
-    <NOM>BOUAMIR</NOM>
-    <PRENOM>ZAYNAB</PRENOM>
-    <EMAIL>bouamir.zaynab@gmail.com</EMAIL>
-    <MDP>12345678</MDP>
-    <DATE_NAIS>2005-02-05</DATE_NAIS>
+  <CANDIDAT IDENTIFIANT="69" IDLANG="96" CIN="XX000002" CNE="X000000002" APOGEE="10002">
+    <NOM>MODELE</NOM>
+    <PRENOM>Nadia</PRENOM>
+    <EMAIL>nadia@example.com</EMAIL>
+    <MDP>demo2026</MDP>
+    <DATE_NAIS>2001-02-02</DATE_NAIS>
     <ADRESSE>safi</ADRESSE>
     <NUM_TELE/>
     <DOSSIER ID_DOSSIER="69" IDENTIFIANT="70">

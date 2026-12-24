@@ -10,18 +10,18 @@
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                     <div class="form-group">
                         <label class="form-label">CIN :</label>
-                        <input type="text" class="form-control-premium" name="CIN" required placeholder="ex: HH305281">
+                        <input type="text" class="form-control-premium" name="CIN" required placeholder="ex: XX000001">
                     </div>
                     <div class="form-group">
                         <label class="form-label">CNE :</label>
-                        <input type="text" class="form-control-premium" name="CNE" required placeholder="ex: K149043152">
+                        <input type="text" class="form-control-premium" name="CNE" required placeholder="ex: X000000001">
                     </div>
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                     <div class="form-group">
                         <label class="form-label">Numéro d'Apogée :</label>
-                        <input type="number" class="form-control-premium" name="APOGEE" required placeholder="ex: 21940">
+                        <input type="number" class="form-control-premium" name="APOGEE" required placeholder="ex: 10001">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Langue Préférée :</label>
@@ -45,18 +45,18 @@
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                     <div class="form-group">
                         <label class="form-label">Nom :</label>
-                        <input type="text" class="form-control-premium" name="NOM" required placeholder="ex: BOUAMIR">
+                        <input type="text" class="form-control-premium" name="NOM" required placeholder="ex: EXEMPLE">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Prénom :</label>
-                        <input type="text" class="form-control-premium" name="PRENOM" required placeholder="ex: ASSIA">
+                        <input type="text" class="form-control-premium" name="PRENOM" required placeholder="ex: Salma">
                     </div>
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                     <div class="form-group">
                         <label class="form-label">Email :</label>
-                        <input type="email" class="form-control-premium" name="EMAIL" required placeholder="ex: bouamir.assia@gmail.com">
+                        <input type="email" class="form-control-premium" name="EMAIL" required placeholder="ex: nom.prenom@example.com">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Mot de passe :</label>

@@ -11,10 +11,12 @@ echo "Fichier XML : " . $xmlFile . "\n";
 echo "Schéma XSD  : " . $xsdFile . "\n";
 
 if (!file_exists($xmlFile)) {
-    die("[-] Erreur: Le fichier XML est introuvable.\n");
+    echo "[-] Erreur: Le fichier XML est introuvable.\n";
+    exit(1);
 }
 if (!file_exists($xsdFile)) {
-    die("[-] Erreur: Le fichier XSD est introuvable.\n");
+    echo "[-] Erreur: Le fichier XSD est introuvable.\n";
+    exit(1);
 }
 
 $dom = new DOMDocument();
@@ -22,7 +24,8 @@ $dom->preserveWhiteSpace = false;
 $dom->formatOutput = true;
 
 if (!$dom->load($xmlFile)) {
-    die("[-] Erreur: Impossible de charger le fichier XML.\n");
+    echo "[-] Erreur: Impossible de charger le fichier XML.\n";
+    exit(1);
 }
 
 libxml_use_internal_errors(true);
@@ -36,6 +39,7 @@ if ($dom->schemaValidate($xsdFile)) {
         echo "    * Ligne {$error->line} : " . trim($error->message) . "\n";
     }
     libxml_clear_errors();
+    exit(1);
 }
 echo "=================================\n";
 ?>
