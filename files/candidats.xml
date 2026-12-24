@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Base_de_donnees xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xsdd.xsd">
-  <CANDIDAT IDENTIFIANT="67" CIN="HH305281" CNE="k149043152" APOGEE="21940">
-    <NOM>Bouamir</NOM>
-    <PRENOM>Zaynab</PRENOM>
-    <EMAIL>safiobusiness@gmsil.com</EMAIL>
-    <MDP>1234567</MDP>
+  <CANDIDAT IDENTIFIANT="67" CIN="XX000003" CNE="X000000003" APOGEE="10003">
+    <NOM>TEST</NOM>
+    <PRENOM>Imane</PRENOM>
+    <EMAIL>imane@example.com</EMAIL>
+    <MDP>demo2026</MDP>
   </CANDIDAT>
-  <CANDIDAT IDENTIFIANT="68" CIN="HH305281" CNE="k149043152" APOGEE="215940">
-    <NOM>bouamir</NOM>
-    <PRENOM>oussama</PRENOM>
-    <EMAIL>safiobusiness@gmsil.com</EMAIL>
-    <MDP>1234567</MDP>
+  <CANDIDAT IDENTIFIANT="68" CIN="XX000004" CNE="X000000004" APOGEE="10004">
+    <NOM>ESSAI</NOM>
+    <PRENOM>Karim</PRENOM>
+    <EMAIL>karim@example.com</EMAIL>
+    <MDP>demo2026</MDP>
   </CANDIDAT>
 </Base_de_donnees>
